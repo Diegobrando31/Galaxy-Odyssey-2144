@@ -2,16 +2,13 @@
 ## j'avancerai encore un peu cet aprem
 import pygame
 import random
-
-import pygame
-import random
 from pygame.locals import QUIT
 
 pygame.init()
 
 ## Configure la fenêtre de jeu
-width = 800
-height = 600
+width = 1920
+height = 1080
 screen_size = (width, height)
 screen = pygame.display.set_mode(screen_size)
 pygame.display.set_caption("galaxy odyssey 2144")
@@ -36,21 +33,28 @@ marker_width = 10
 marker_height = 50
 
 ## la route et les marqueurs sur les bords
-route = (100, 0, 300, height)
-left_edge_marker = (95, 0, marker_width, height)
-right_edge_marker = (395, 0, marker_width, height)
+route_width = 800
+route_x = (width - route_width) // 2
+
+route = (route_x, 0, route_width, height)
+left_edge_marker = (route_x - 5, 0, marker_width, height)
+right_edge_marker = (route_x + route_width - 5, 0, marker_width, height)
 
 ## coordonnées x des voies
-left_lane = 150
-center_lane = 250
-right_lane = 350
-lanes = [left_lane, center_lane, right_lane]
+lane_width = route_width / 4
+
+lanes = [
+    int(route_x + lane_width * 0.5),
+    int(route_x + lane_width * 1.5),
+    int(route_x + lane_width * 2.5),
+    int(route_x + lane_width * 3.5)
+]
 
 ## pour l'animation / mouvement des marqueurs sur la route
 lane_marker_move_y = 0
 
 ## la boucle du jeu
-fps = 120
+fps = 60
 running = True
 while running:
 
@@ -74,9 +78,16 @@ while running:
     lane_marker_move_y += vitesse * 2
     if lane_marker_move_y >= marker_height * 2:
         lane_marker_move_y = 0
+
     for y in range(marker_height * -2, height, marker_height * 2):
-        pygame.draw.rect(screen, blanc, (left_lane + 45, y + lane_marker_move_y, marker_width, marker_height))
-        pygame.draw.rect(screen, blanc, (center_lane + 45, y + lane_marker_move_y, marker_width, marker_height))
+        for i in range(1, 4):
+            x = int(route_x + i * lane_width - marker_width // 2)
+
+            pygame.draw.rect(
+                screen,
+                blanc,
+                (x, y + lane_marker_move_y, marker_width, marker_height)
+            )
 
     pygame.display.update()
 
