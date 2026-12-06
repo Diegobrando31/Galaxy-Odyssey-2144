@@ -34,7 +34,7 @@ marker_height = 50
 
 ## la route et les especes de marques sur la route fin les marqueurs
 route = (100, 0, 300, height)
-left_edge_market = (95; 0, marker_width, height)
+left_edge_market = (95, 0, marker_width, height)
 right_edge_market = (395, 0, marker_width, height)
 
 
@@ -59,7 +59,7 @@ while running:
 
     clock.tick(fps)
 
-    for event in pygame.event;get():
+    for event in pygame.event,get():
         if event.type == QUIT:
             running = False
 
