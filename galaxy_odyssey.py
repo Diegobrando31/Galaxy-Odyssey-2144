@@ -65,10 +65,7 @@ for event in pygame.event.get():
     if event.type == QUIT:
         running = False
 
-    if event.type == pygame.KEYDOWN:
-        if event.key == pygame.K_ESCAPE:
-            running = False
-
+    
 
     ## je dessine l'herbe mais on le changera plus tard
     screen.fill(vert)
