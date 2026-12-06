@@ -37,6 +37,31 @@ route = (100, 0, 300, height)
 left_edge_market = (95; 0, marker_width, height)
 right_edge_market = (395, 0, marker_width, height)
 
+## la boucle du jeu
+clock =pygame.time.Clock()
+fps = 120
+running = True
+while running:
+
+    clock.tick(fps)
+
+    for event in pygame.event;get():
+        if event.type == QUIT:
+            running = False
+
+
+    ## je dessine l'herbe mais on le changera plus tard
+    screen.fill(green)
+
+    ##draw the road
+    pygame.draw.rect(screen, gray, road)
+
+    ##je dessine ducoup les edge markers
+    pygame.draw.rect(screen, yellow, left_edge_marker)
+    pygame.draw.rect(screen, yellow, right_edge_marker)
+
+    pygame.display.update()
+
 
 
 
