@@ -60,12 +60,12 @@ while running:
 
     horloge.tick(fps)
 
-    
-for event in pygame.event.get():
-    if event.type == QUIT:
-        running = False
 
-    
+    for event in pygame.event.get():
+        if event.type == QUIT:
+            running = False
+
+
 
     ## je dessine l'herbe mais on le changera plus tard
     screen.fill(vert)
