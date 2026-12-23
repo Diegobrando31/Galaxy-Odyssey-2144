@@ -53,6 +53,22 @@ lanes = [
 ## pour l'animation / mouvement des marqueurs sur la route
 lane_marker_move_y = 0
 
+
+class Vehicle(pygame.sprite.Sprite):
+
+    def __init__(self, image, x, y):
+        pygame.sprite.Sprite.__init__(self)
+
+
+        #Réduit la taille de l'image pour qu'elle tienne dans la voie.
+        image_scale = 45 / image.get_react().width
+        new_width = image.get_react().widht * image_scale
+        new_height = image.get_rect().height * image_scale
+        self.image = pygame.transform.scale(image, (new_width, new_height))
+
+        self.react = self.image.get_rect()
+        self.rect.center =[x, y]
+
 ## la boucle du jeu
 fps = 60
 running = True
@@ -60,12 +76,9 @@ while running:
 
     horloge.tick(fps)
 
-
     for event in pygame.event.get():
         if event.type == QUIT:
             running = False
-
-
 
     ## je dessine l'herbe mais on le changera plus tard
     screen.fill(vert)
