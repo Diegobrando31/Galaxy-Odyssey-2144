@@ -59,19 +59,36 @@ class Vehicle(pygame.sprite.Sprite):
     def __init__(self, image, x, y):
         pygame.sprite.Sprite.__init__(self)
 
-
         #Réduit la taille de l'image pour qu'elle tienne dans la voie.
-        image_scale = 45 / image.get_react().width
-        new_width = image.get_react().widht * image_scale
-        new_height = image.get_rect().height * image_scale
-        self.image = pygame.transform.scale(image, (new_width, new_height))
+        image_scale = 100 / image.get_rect().width
+        new_width = int(image.get_rect().width * image_scale)
+        new_height = int(image.get_rect().height * image_scale)
+        self.image = pygame.transform.smoothscale(image, (new_width, new_height))
 
-        self.react = self.image.get_rect()
-        self.rect.center =[x, y]
+        self.rect = self.image.get_rect()
+        self.rect.center = [x, y]
+
+
+class PlayerVehicule(Vehicle):
+
+    def __init__(self, x, y):
+        image = pygame.image.load('images/car.png').convert_alpha()
+        super().__init__(image, x, y)
+
+
+##Cordonnées de départ du joueur
+player_x = lanes[1]
+player_y = 400
+
+##CRÉER LA VOITURE DU JOUEUR
+player_group = pygame.sprite.Group()
+player = PlayerVehicule(player_x, player_y)
+player_group.add(player)
 
 ## la boucle du jeu
 fps = 60
 running = True
+
 while running:
 
     horloge.tick(fps)
@@ -92,6 +109,7 @@ while running:
 
     ## Tracer le marquage au sol.
     lane_marker_move_y += vitesse * 2
+
     if lane_marker_move_y >= marker_height * 2:
         lane_marker_move_y = 0
 
@@ -104,6 +122,9 @@ while running:
                 blanc,
                 (x, y + lane_marker_move_y, marker_width, marker_height)
             )
+
+    ##je desine la voiture du joueur
+    player_group.draw(screen)
 
     pygame.display.update()
 
