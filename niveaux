@@ -5,24 +5,21 @@ niveau_1 = {"niveau":1,
 "planete":"Terre",
 "vitesse":5,
 "longueur":3000,
-"difficulté":"facile",
-"quota_pieces":20}
+"difficulté":"facile"}
 
 
 niveau_2 = {"niveau":2,
 "planete":"Lune",
 "vitesse":7,
 "longueur":4000,
-"difficulté":"moyenne",
-"quota_pieces":30}
+"difficulté":"moyenne"}
 
 
 niveau_3={"niveau":3,
 "planete":"Mars",
 "vitesse":9,
 "longueur":5000,
-"difficulté":"difficile",
-"quota_pieces":40}
+"difficulté":"difficile"}
 
 niveaux = [niveau_1,niveau_2,niveau_3]
 
