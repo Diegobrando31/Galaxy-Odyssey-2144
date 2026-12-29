@@ -7,7 +7,7 @@ pygame.init()
 ecran = pygame.display.set_mode((1920, 1080))
 pygame.display.set_caption("Jeu de voiture")
 
-# Horloge pour limiter le nombre d'images par seconde (IPS)
+# Horloge pour limiter le nombre d'images par seconde 
 horloge = pygame.time.Clock()
 ips = 120
 vitesse = 4
@@ -18,6 +18,7 @@ voies = [660, 960, 1260]
 voie = 1            # voie de depart (au milieu)
 x = voies[voie]     # position horizontale de depart
 y = 860             # position verticale fixe de la voiture
+repere = x          # point invisible suivi par la voiture
 
 # Score et etats du jeu
 score = 0
@@ -55,7 +56,7 @@ def dessiner_route(ecran, distance):
     pygame.draw.rect(ecran, bordure, (490, 0, 24, 1080))
     pygame.draw.rect(ecran, bordure, (1406, 0, 24, 1080))
 
-    # Decallage repetitif des pointilles blancs (motif de 240 px)
+    # Decalage repetitif des pointilles blancs (motif de 240 px)
     decalage = distance % 240
 
     # Dessin des lignes blanches qui defilent vers le bas
@@ -64,7 +65,8 @@ def dessiner_route(ecran, distance):
         pygame.draw.rect(ecran, blanc, (810 - 12, position, 24, 120))
         pygame.draw.rect(ecran, blanc, (1110 - 12, position, 24, 120))
 
-# Partie 2 : boucle principale du jeu
+
+# Boucle principale du jeu
 while en_cours:
 
     # Temps ecoule entre deux images (plafonne a 25 ms)
@@ -88,13 +90,14 @@ while en_cours:
 
     # Deplacement fluide de la voiture vers la voie cible
     cible = voies[voie]
-    pas = 1.2 * duree
-    if abs(cible - x) <= pas:
+    part = duree / 50
+    repere = repere + (cible - repere) * part
+    x = x + (repere - x) * part
+
+    # Arret net au centre quand on est tres proche
+    if abs(cible - x) < 0.5 and abs(cible - repere) < 0.5:
         x = cible
-    elif x < cible:
-        x = x + pas
-    else:
-        x = x - pas
+        repere = cible
 
     # Mise a jour de la route et affichage des elements
     distance = distance + vitesse * 2
@@ -131,6 +134,7 @@ while en_cours:
                     vitesse = 4
                     voie = 1
                     x = voies[voie]
+                    repere = x
                 elif evenement.key == pygame.K_n:
                     fin_de_partie = False
                     en_cours = False
