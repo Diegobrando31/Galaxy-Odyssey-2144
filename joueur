@@ -1,12 +1,29 @@
-#stat du joueur
+import json
 
+#sauvergarder les données avec un fichier Json : with permet de fermer automatiquement le fichier à la fin du bloc;
+# json.dump = sauvegarde ; open ouvre le fichier ; as fichier donne un nom au fichier ouvert ds le programme; w permet d'écrire et remplacer le contenu
 
-stat_joueur={"pieces":0,
-"niveau_debloque":1,
-"bouclier":0,
-"saut":0,
-"voiture_equipee":"voiture2pauvre",
-"voitures_debloquees":["voiture2pauvre"]}
+def sauvegarder():
+    with open("sauvegarde.json", "w") as fichier:
+        json.dump(stat_joueur, fichier)
+
+#maintenant on cherche à aller chercher cette sauvegarde mais si la sauvegarde n'existe pas on veut pouvoir continue le programme sans problème
+#try permet d'essayer une action except permet de gérer une erreur si elle se produit et de renvoyer les stats de base du joueur
+
+def charger_sauvegarde():
+    try:
+        with open("sauvegarde.json", "r") as fichier:
+            return json.load(fichier)
+    except (FileNotFoundError, json.JSONDecodeError):
+        return {
+            "pieces": 0,
+            "niveau_debloque": 1,
+            "bouclier": 0,
+            "saut": 0,
+            "voiture_equipee": "voiture2pauvre",
+            "voitures_debloquees": ["voiture2pauvre"]}
+
+stat_joueur = charger_sauvegarde()
 
 #amélioration des competences vérifie si la compétence existe et fait un prix progressif en fonction des niveaux
 competences = [ "bouclier", "saut"]
@@ -22,6 +39,7 @@ def ameliorer(competence):
         if stat_joueur[competence] < 3 and stat_joueur["pieces"] >= prix:
             stat_joueur["pieces"] -= prix
             stat_joueur[competence] += 1
+            sauvegarder()
             return True
     return False
 
@@ -41,8 +59,6 @@ voitures={
 "voiture_7":{"prix":300,
 "image":""}}
 
-#( le prix des voitures et leurs nom/image n'est pas encore définit ducoup je laisse comme ca pour le moment)
-
 #acheter une voiture
 
 def acheter_voiture(voiture):
@@ -51,6 +67,7 @@ def acheter_voiture(voiture):
         if stat_joueur["pieces"] >= prix:
             stat_joueur["pieces"]-=prix
             stat_joueur["voitures_debloquees"].append(voiture)
+            sauvegarder()
             return True
     return False
 
@@ -59,6 +76,18 @@ def acheter_voiture(voiture):
 def equiper_voiture(voiture):
     if voiture in stat_joueur["voitures_debloquees"]:
         stat_joueur["voiture_equipee"]=voiture
+        sauvegarder()
         return True
     return False
 
+# Ajouter les pièces gagnées pendant une course
+def ajouter_pieces(nombre):
+    if nombre > 0:
+        stat_joueur["pieces"] += nombre
+        sauvegarder()
+
+# Débloquer le niveau suivant après une victoire et empêche de débloquer plusieurs niveaux en rejouant le premier.
+def debloquer_niveau(niveau_termine):
+    if niveau_termine == stat_joueur["niveau_debloque"] and niveau_termine < 3:
+        stat_joueur["niveau_debloque"] += 1
+        sauvegarder()
