@@ -1,18 +1,62 @@
-#stat nouveau joueur
+#stat du joueur
 
 
 stat_joueur={"pieces":0,
 "niveau_debloque":1,
-"aimant":0,
 "bouclier":0,
 "saut":0,
-"apparence":"classique"}
+"voiture_equipee":"voiture2pauvre",
+"voitures_debloquees":["voiture2pauvre"]}
 
+#amélioration des competences vérifie si la compétence existe et fait un prix progressif en fonction des niveaux
+competences = [ "bouclier", "saut"]
 
-def ameliorer_aimant():
-    if stat_joueur["pieces"] >= 50:
-        stat_joueur["pieces"]-=50
-        stat_joueur["aimant"]+=1
+def ameliorer(competence):
+    if competence in competences:
+        if stat_joueur[competence]==1:
+            prix=100
+        if stat_joueur[competence]==2:
+                prix=150
+        if stat_joueur[competence]==0:
+            prix=50
+        if stat_joueur[competence] < 3 and stat_joueur["pieces"] >= prix:
+            stat_joueur["pieces"] -= prix
+            stat_joueur[competence] += 1
+            return True
+    return False
+
+#inventaire des voitures
+voitures={
+"voiture2pauvre":{"prix":0,"image":""},
+"voiture_2":{"prix":50,
+"image":""},
+"voiture_3":{"prix":100,
+"image":""},
+"voiture_4":{"prix":150,
+"image":""},
+"voiture_5":{"prix":200,
+"image":""},
+"voiture_6":{"prix":250,
+"image":""},
+"voiture_7":{"prix":300,
+"image":""}}
+
+#acheter une voiture
+
+def acheter_voiture(voiture):
+    if voiture in voitures and voiture not in stat_joueur["voitures_debloquees"]:
+        prix = voitures[voiture]["prix"]
+        if stat_joueur["pieces"] >= prix:
+            stat_joueur["pieces"]-=prix
+            stat_joueur["voitures_debloquees"].append(voiture)
+            return True
+    return False
+
+#equiper une voiture
+
+def equiper_voiture(voiture):
+    if voiture in stat_joueur["voitures_debloquees"]:
+        stat_joueur["voiture_equipee"]=voiture
         return True
-    else:
-        return False
+    return False
+
