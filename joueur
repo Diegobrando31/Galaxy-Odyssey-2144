@@ -41,6 +41,8 @@ voitures={
 "voiture_7":{"prix":300,
 "image":""}}
 
+#( le prix des voitures et leurs nom/image n'est pas encore définit ducoup je laisse comme ca pour le moment)
+
 #acheter une voiture
 
 def acheter_voiture(voiture):
